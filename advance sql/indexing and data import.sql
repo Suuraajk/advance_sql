@@ -163,16 +163,8 @@ explain analyze select * from customers_big where `City` = 'Lake Sheliatown';
 
 -- q5 feri (ends with)
 explain analyze select * from customers_big where `Email` like '%.com';
--- after:
-
 -- q6 feri (function)
 explain analyze select * from customers_big where upper(`Email`) = 'JHOUSE@DUARTE.COM';
--- after:
-
--- q6 fix, function hataune
-explain analyze select * from customers_big where `Email` = 'JHOUSE@DUARTE.COM';
--- fixed:
-
 
 --  index ko cost 
 
@@ -183,7 +175,7 @@ from information_schema.tables
 where table_schema = 'index_practice'
   and table_name = 'customers_big';
 -- data_length / 1024 / 1024 le bytes lai megabytes banaucha
--- data_mb:     index_mb:
+
 
 show index from customers_big;
 
