@@ -150,15 +150,6 @@ order by `Subscription Date` asc
 )as subscription_percent_rank
 from customers
 
--- CUME_DIST() le current row ko value bhanda sano wa equal value bhayeka rows kati proportion ma chan bhanera calculate garcha.
-
-select `First Name`,
-`index`,
-cume_dist() over(
-order by `Index` asc
-) as cumulative_distri
-from customers 
-limit 10
 
 
 
