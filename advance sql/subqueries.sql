@@ -38,7 +38,7 @@ select `First Name`, `Last Name`, Country
 from customers where Country not in(
 select Country 
 from customers
-where Country in ('Nepal','India','Australia')
+where Country not in ('Nepal','India','Australia')
 )
 
 -- ANY operator
